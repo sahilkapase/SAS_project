@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="page-header">
+    <h1>My Photo Gallery</h1>
+    <%= link_to 'Upload New Image', new_image_path, class: 'btn btn-primary pull-right' %>
+  </div>
+
+  <% if @images.any? %>
+    <div class="row">
+      <% @images.each do |image| %>
+        <div class="col-md-4 col-sm-6 mb-4">
+          <div class="card">
+            <% if image.picture.attached? %>
+              <%= link_to image_path(image) do %>
+                <%= image_tag(image.picture, class: "card-img-top", style: "height: 250px; object-fit: cover;") %>
+              <% end %>
+            <% else %>
+              <div class="card-img-top bg-secondary" style="height: 250px; display: flex; align-items: center; justify-content: center;">
+                <p class="text-white">No image</p>
+              </div>
+            <% end %>
+            <div class="card-body">
+              <h5 class="card-title"><%= image.name %></h5>
+              <div class="btn-group" role="group">
+                <%= link_to 'View', image_path(image), class: 'btn btn-sm btn-info' %>
+                <%= link_to 'Edit', edit_image_path(image), class: 'btn btn-sm btn-warning' %>
+                <%= button_to 'Delete', image_path(image), method: :delete, data: { 'turbo-confirm': 'Are you sure you want to delete this image?' }, class: 'btn btn-sm btn-danger' %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="alert alert-info">
+      <p>You haven't uploaded any images yet. <%= link_to 'Upload your first image!', new_image_path %></p>
+    </div>
+  <% end %>
+</div>

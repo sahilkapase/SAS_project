@@ -1,0 +1,62 @@
+<% if current_user %>
+  <h3>Welcome: <%= current_user.email %></h3>
+<% else %>
+<div class="jumbotron p-5 rounded-3"
+     style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+            url('<%= image_path('image2.jpg') %>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;">
+
+    <h2 class="display-5 fw-bold">Welcome to the Photo Management App!</h2>
+    <p class="lead fs-4">
+      You'll love managing your Photos with our application. Sign up!
+    </p>
+  </div>
+
+  <div class="row justify-content-center mt-5">
+    <div class="col-md-5 col-lg-4 mb-4">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-header bg-transparent border-0 pt-4 pb-2 text-center">
+          <h3 class="my-0 fw-bold text-primary">Premium Plan</h3>
+        </div>
+        <div class="card-body d-flex flex-column text-center">
+          <h1 class="card-title pricing-card-title">₹1,000<small class="text-muted fw-light">/mo</small></h1>
+          <ul class="list-unstyled mt-3 mb-4 text-start mx-auto">
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Unlimited Image Uploads</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Responsive design</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Access anywhere</li>
+          </ul>
+          <div class="mt-auto">
+             <%= link_to 'Sign Up', new_user_registration_path, class: 'btn btn-lg btn-outline-primary w-100' %>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-5 col-lg-4 mb-4">
+      <div class="card h-100 shadow border-primary">
+        <div class="card-header bg-primary text-white border-0 pt-4 pb-2 text-center">
+          <h3 class="my-0 fw-bold text-white">Amaze Plan</h3>
+        </div>
+        <div class="card-body d-flex flex-column text-center">
+          <h1 class="card-title pricing-card-title">₹2,000<small class="text-muted fw-light">/mo</small></h1>
+          <ul class="list-unstyled mt-3 mb-4 text-start mx-auto">
+             <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Unlimited Image Uploads</li>
+             <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Responsive design</li>
+             <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Access anywhere</li>
+             <li class="mb-2"><i class="bi bi-star-fill text-warning me-2"></i>Unlimited projects</li>
+          </ul>
+          <div class="mt-auto">
+            <%= link_to 'Sign Up', new_user_registration_path, class: 'btn btn-lg btn-primary w-100' %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
