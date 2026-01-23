@@ -7,7 +7,7 @@ services:
     name: saas-photo-app
     env: ruby
     buildCommand: "./bin/render-build.sh"
-    startCommand: "bin/puma -C config/puma.rb"
+    startCommand: "./bin/start-puma.sh"
     envVars:
       - key: DATABASE_URL
         fromDatabase:
