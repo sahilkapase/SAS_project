@@ -16,7 +16,6 @@ development:
   queue:
     <<: *default
     database: storage/development_queue.sqlite3
-    migrations_paths: db/queue_migrate
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
@@ -45,7 +44,6 @@ production:
     url: <%= ENV['QUEUE_DATABASE_URL'] || ENV['DATABASE_URL']&.sub('/production', '/production_queue') %>
     adapter: postgresql
     encoding: unicode
-    migrations_paths: db/queue_migrate
   cable:
     <<: *default
     url: <%= ENV['CABLE_DATABASE_URL'] || ENV['DATABASE_URL']&.sub('/production', '/production_cable') %>
