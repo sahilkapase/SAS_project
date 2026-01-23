@@ -42,7 +42,7 @@ def create
           end
           
       end
-    rescue Net::SMTPAuthenticationError, Net::SMTPServerBusy, Net::SMTPFatalError, Net::SMTPUnknownError, Errno::ECONNREFUSED => e
+    rescue Net::SMTPAuthenticationError, Net::SMTPServerBusy, Net::SMTPFatalError, Net::SMTPUnknownError, Errno::ECONNREFUSED, Net::OpenTimeout, Net::ReadTimeout, Timeout::Error => e
       flash[:error] = "Payment processed but account creation failed due to email system error: #{e.message}. Please contact support."
       resource.destroy if resource.persisted?
       clean_up_passwords resource
