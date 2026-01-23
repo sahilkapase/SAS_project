@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-# Wrapper script to start puma with proper bundler configuration
+# Wrapper script to start puma with gems accessible in runtime environment
 set -e
 
 echo "Starting puma server..."
+echo "Ensuring gems are accessible in runtime environment..."
 
-# Ensure bundler can find the gems installed during build
-export BUNDLE_GEMFILE=/opt/render/project/src/Gemfile
+# Install gems in the runtime environment (uses cached gems from build)
+bundle install --jobs 4 --retry 3
 
-# Use bundle exec with the installed gems
-exec bundle exec puma -C config/puma.rb
+# Generate puma binstub now that gems are accessible
+bundle binstubs puma --force
+
+# Use the binstub to start puma
+exec bin/puma -C config/puma.rb
