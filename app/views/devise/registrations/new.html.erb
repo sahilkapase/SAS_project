@@ -6,7 +6,6 @@
 
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: {role: "form", class: 'cc_form'}) do |f| %>
       <%= bootstrap_devise_error_messages! %>
-
       <!-- Account Details Section -->
       <div class="card mb-4">
         <div class="card-body">
@@ -17,6 +16,16 @@
           <div class="form-group mb-3">
             <%= f.label :email %>
             <%= f.email_field :email, autofocus: true, autocomplete: 'email', class: 'form-control', placeholder: 'you@example.com' %>
+          </div>
+
+          <div class="form-group mb-3">
+            <%= f.label :organization_name %>
+            <%= f.text_field :organization_name, class: 'form-control', placeholder: 'Your Organization Name', required: true %>
+          </div>
+
+          <div class="form-group mb-3">
+            <%= f.label :plan %>
+            <%= f.select :plan, options_for_select([['Free Plan', 'free'], ['Amaze (Premium) Plan', 'amaze']], selected: params[:plan] || 'free'), {}, { class: 'form-control form-select', id: 'plan-selector' } %>
           </div>
 
           <div class="form-group mb-3">
@@ -37,6 +46,7 @@
       </div>
 
       <!-- Payment Section -->
+      <div id="payment-section" style="display: none;">
       <%= fields_for( :payment ) do |p| %>
         <div class="card mb-4">
           <div class="card-body">
@@ -47,7 +57,7 @@
             <div class="alert alert-info d-flex align-items-start" role="alert">
               <i class="bi bi-info-circle-fill me-2 mt-1"></i>
               <div>
-                <strong>Premium Membership - ₹1,000</strong>
+                <strong>Premium Membership - ₹2,000</strong>
                 <p class="mb-0 mt-1">Click "Sign Up" below to complete your payment securely via Razorpay. You'll be able to use popular payment methods including cards, UPI, and net banking.</p>
               </div>
             </div>
@@ -57,6 +67,46 @@
           </div>
         </div>
       <% end %>
+      </div>
+
+      <script>
+        document.addEventListener('turbo:load', function() {
+          const planSelector = document.getElementById('plan-selector');
+          const paymentSection = document.getElementById('payment-section');
+          
+          function togglePayment() {
+            if (planSelector.value === 'free') {
+              paymentSection.style.display = 'none';
+            } else {
+              paymentSection.style.display = 'block';
+            }
+          }
+          
+          if(planSelector && paymentSection) {
+            planSelector.addEventListener('change', togglePayment);
+            togglePayment(); // Initial check
+          }
+        });
+        
+        // Fallback for non-turbo loads or direct loads
+        document.addEventListener('DOMContentLoaded', function() {
+           const planSelector = document.getElementById('plan-selector');
+           const paymentSection = document.getElementById('payment-section');
+           
+           if(planSelector && paymentSection && !window.turboLoaded) {
+             function togglePayment() {
+                if (planSelector.value === 'free') {
+                  paymentSection.style.display = 'none';
+                } else {
+                  paymentSection.style.display = 'block';
+                }
+             }
+             planSelector.addEventListener('change', togglePayment);
+             togglePayment();
+             window.turboLoaded = true;
+           }
+        });
+      </script>
 
       <!-- Submit Button -->
       <div class="d-grid gap-2 mb-3">

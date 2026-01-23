@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  email: MyString
+  organization: one
+  sender: one
+  status: MyString
+  token: MyString
+
+two:
+  email: MyString
+  organization: two
+  sender: two
+  status: MyString
+  token: MyString

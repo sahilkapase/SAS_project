@@ -1,37 +1,426 @@
-<h1><%= t('.title', resource: resource_name.to_s.humanize) %></h1>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white">
+          <h2 class="mb-0">
+            <i class="bi bi-person-circle me-2"></i>
+            Edit Profile
+          </h2>
+        </div>
+        
+        <div class="card-body p-4">
+          <!-- Tabs Navigation -->
+          <ul class="nav nav-tabs mb-4" id="profileTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab">
+                <i class="bi bi-person me-1"></i> Profile
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="plan-tab" data-bs-toggle="tab" data-bs-target="#plan" type="button" role="tab">
+                <i class="bi bi-star me-1"></i> Plan
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="organization-tab" data-bs-toggle="tab" data-bs-target="#organization" type="button" role="tab">
+                <i class="bi bi-building me-1"></i> Organization
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="account-tab" data-bs-toggle="tab" data-bs-target="#account" type="button" role="tab">
+                <i class="bi bi-shield-lock me-1"></i> Account
+              </button>
+            </li>
+          </ul>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= bootstrap_devise_error_messages! %>
+          <!-- Tab Content -->
+          <div class="tab-content" id="profileTabContent">
+            
+            <!-- Profile Tab -->
+            <div class="tab-pane fade show active" id="profile" role="tabpanel">
+              <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, multipart: true }) do |f| %>
+                <%= bootstrap_devise_error_messages! %>
 
-  <div class="form-group">
-    <%= f.label :email %>
-    <%= f.email_field :email, autofocus: true, autocomplete: 'email', class: 'form-control' %>
+                <!-- Profile Picture -->
+                <div class="row mb-4">
+                  <div class="col-md-12">
+                    <label class="form-label fw-bold">Profile Picture</label>
+                    <div class="d-flex align-items-center">
+                      <div class="me-3">
+                        <% if current_user.avatar.attached? %>
+                          <%= image_tag current_user.avatar, class: "rounded-circle", style: "width: 100px; height: 100px; object-fit: cover;" %>
+                        <% else %>
+                          <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; font-size: 2.5rem;">
+                            <%= current_user.email[0].upcase %>
+                          </div>
+                        <% end %>
+                      </div>
+                      <div>
+                        <%= f.file_field :avatar, class: 'form-control', accept: 'image/*' %>
+                        <small class="text-muted">Recommended: Square image, at least 200x200px</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bio -->
+                <div class="mb-4">
+                  <%= f.label :bio, class: 'form-label fw-bold' %>
+                  <%= f.text_area :bio, class: 'form-control', rows: 4, placeholder: 'Tell us about yourself...' %>
+                  <small class="text-muted">A brief description about you</small>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-4">
+                  <%= f.label :email, class: 'form-label fw-bold' %>
+                  <%= f.email_field :email, autofocus: true, autocomplete: 'email', class: 'form-control' %>
+                </div>
+
+                <!-- Password Section -->
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    <h6 class="card-title mb-3">Change Password (Optional)</h6>
+                    
+                    <div class="mb-3">
+                      <%= f.label :password, "New Password", class: 'form-label' %>
+                      <%= f.password_field :password, autocomplete: 'new-password', class: 'form-control', placeholder: 'Leave blank to keep current password' %>
+                      <small class="form-text text-muted"><%= t('.leave_blank_if_you_don_t_want_to_change_it') %></small>
+                    </div>
+
+                    <div class="mb-3">
+                      <%= f.label :password_confirmation, class: 'form-label' %>
+                      <%= f.password_field :password_confirmation, autocomplete: 'new-password', class: 'form-control' %>
+                    </div>
+
+                    <div class="mb-0">
+                      <%= f.label :current_password, class: 'form-label' %>
+                      <%= f.password_field :current_password, autocomplete: 'current-password', class: 'form-control', required: false %>
+                      <small class="form-text text-muted">We need your current password to confirm changes</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-end">
+                  <%= f.submit "Update Profile", class: 'btn btn-primary btn-lg' %>
+                </div>
+              <% end %>
+            </div>
+
+            <!-- Plan Tab -->
+            <div class="tab-pane fade" id="plan" role="tabpanel">
+              <div class="row">
+                <!-- Current Plan Display -->
+                <div class="col-md-12 mb-4">
+                  <div class="card border-<%= current_user.amaze_plan? ? 'primary' : 'secondary' %>">
+                    <div class="card-header bg-<%= current_user.amaze_plan? ? 'primary' : 'secondary' %> text-white">
+                      <h5 class="mb-0">
+                        <% if current_user.amaze_plan? %>
+                          <i class="bi bi-star-fill me-2"></i>Your Current Plan: Amaze
+                        <% else %>
+                          <i class="bi bi-gift me-2"></i>Your Current Plan: Free
+                        <% end %>
+                      </h5>
+                    </div>
+                    <div class="card-body">
+                      <h6 class="mb-3">Features:</h6>
+                      <ul class="list-unstyled">
+                        <% current_user.plan_features.each do |feature| %>
+                          <li class="mb-2">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <%= feature %>
+                          </li>
+                        <% end %>
+                      </ul>
+                      
+                      <% if current_user.free_plan? %>
+                        <div class="alert alert-info mt-3">
+                          <strong>Project Limit:</strong> <%= current_user.owned_projects.count %> / <%= current_user.max_projects %> projects used
+                        </div>
+                      <% else %>
+                        <div class="alert alert-success mt-3">
+                          <strong>Projects:</strong> <%= current_user.owned_projects.count %> projects (Unlimited)
+                        </div>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Upgrade Section -->
+                <% if current_user.free_plan? %>
+                  <div class="col-md-12">
+                    <div class="card border-primary shadow">
+                      <div class="card-header bg-gradient-primary text-white">
+                        <h5 class="mb-0">
+                          <i class="bi bi-arrow-up-circle me-2"></i>Upgrade to Amaze Plan
+                        </h5>
+                      </div>
+                      <div class="card-body">
+                        <div class="row">
+                          <div class="col-md-8">
+                            <h4 class="text-primary mb-3">₹1,000 / month</h4>
+                            <h6 class="mb-3">Unlock Premium Features:</h6>
+                            <ul class="list-unstyled mb-4">
+                              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Unlimited Projects</li>
+                              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Priority Support</li>
+                              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>All Premium Features</li>
+                              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Project Templates</li>
+                              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Advanced Analytics</li>
+                            </ul>
+                          </div>
+                          <div class="col-md-4 d-flex align-items-center justify-content-center">
+                            <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#upgradeModal">
+                              <i class="bi bi-rocket-takeoff me-2"></i>Upgrade Now
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                <% else %>
+                  <div class="col-md-12">
+                    <div class="alert alert-success">
+                      <i class="bi bi-trophy me-2"></i>
+                      <strong>You're on the Amaze Plan!</strong> You have access to all premium features.
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+
+            <!-- Organization Tab -->
+            <div class="tab-pane fade" id="organization" role="tabpanel">
+              <% if current_user.organization %>
+                <div class="card border-info">
+                  <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                      <i class="bi bi-building me-2"></i>Your Organization
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Organization Name</label>
+                        <h5><%= current_user.organization.name %></h5>
+                      </div>
+                      <div class="col-md-3 mb-3">
+                        <label class="text-muted small">Total Users</label>
+                        <h5><%= current_user.organization.user_count %></h5>
+                      </div>
+                      <div class="col-md-3 mb-3">
+                        <label class="text-muted small">Total Projects</label>
+                        <h5><%= current_user.organization.project_count %></h5>
+                      </div>
+                    </div>
+                    
+                    <% if current_user.admin? %>
+                      <div class="alert alert-info mt-3">
+                        <i class="bi bi-shield-check me-2"></i>
+                        <strong>Admin Access:</strong> You have administrative privileges in this organization
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+              <% else %>
+                <!-- Create Organization Form -->
+                <div class="card border-warning">
+                  <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                      <i class="bi bi-exclamation-triangle me-2"></i>No Organization
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="alert alert-warning mb-4">
+                      <i class="bi bi-info-circle me-2"></i>
+                      <strong>You're not part of any organization yet.</strong> Create one to start collaborating with your team or wait for an invitation to join an existing organization.
+                    </div>
+                    
+                    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+                      <%= bootstrap_devise_error_messages! %>
+                      
+                      <div class="mb-4">
+                        <label for="organization_name" class="form-label fw-bold">
+                          <i class="bi bi-building me-2"></i>Create Your Organization
+                        </label>
+                        <%= text_field_tag :organization_name, nil, 
+                            class: 'form-control form-control-lg', 
+                            placeholder: 'Enter your organization name (e.g., Acme Inc, My Startup)',
+                            required: true %>
+                        <small class="text-muted">
+                          This will be the name of your organization workspace. You can invite team members later.
+                        </small>
+                      </div>
+                      
+                      <div class="alert alert-info">
+                        <strong>What happens next?</strong>
+                        <ul class="mb-0 mt-2">
+                          <li>You'll become the admin of this organization</li>
+                          <li>You can invite team members</li>
+                          <li>All your projects will be under this organization</li>
+                        </ul>
+                      </div>
+                      
+                      <div class="d-grid">
+                        <%= f.submit "Create Organization", class: 'btn btn-warning btn-lg' %>
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+
+            <!-- Account Tab -->
+            <div class="tab-pane fade" id="account" role="tabpanel">
+              <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                  <h5 class="mb-0">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Danger Zone
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <h6 class="mb-3">Delete Account</h6>
+                  <p class="text-muted">
+                    Once you delete your account, there is no going back. This will permanently delete:
+                  </p>
+                  <ul class="text-muted mb-4">
+                    <li>Your profile and all personal data</li>
+                    <li>All projects you own</li>
+                    <li>Your project memberships</li>
+                    <li>All uploaded artifacts and images</li>
+                  </ul>
+                  
+                  <%= button_to "Delete My Account", 
+                      registration_path(resource_name), 
+                      data: { 
+                        confirm: "Are you absolutely sure? This action cannot be undone!\n\nType 'DELETE' to confirm.", 
+                        turbo_confirm: "Are you absolutely sure? This will permanently delete your account and all associated data." 
+                      }, 
+                      method: :delete, 
+                      class: "btn btn-danger" %>
+                </div>
+              </div>
+              
+              <div class="mt-4 text-center">
+                <%= link_to "← Back to Dashboard", root_path, class: "btn btn-link" %>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+</div>
 
-  <div class="form-group">
-    <%= f.label :password %>
-    <%= f.password_field :password, autocomplete: 'new-password', class: 'form-control' %>
-
-    <small class="form-text text-muted"><%= t('.leave_blank_if_you_don_t_want_to_change_it') %></small>
+<!-- Upgrade Modal -->
+<div class="modal fade" id="upgradeModal" tabindex="-1" aria-labelledby="upgradeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="upgradeModalLabel">
+          <i class="bi bi-rocket-takeoff me-2"></i>Upgrade to Amaze Plan
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="text-center mb-4">
+          <h3 class="text-primary">₹1,000<small class="text-muted">/month</small></h3>
+        </div>
+        
+        <div id="razorpay-button-container" class="text-center">
+          <button id="rzp-button" class="btn btn-primary btn-lg">
+            <i class="bi bi-credit-card me-2"></i>Pay with Razorpay
+          </button>
+        </div>
+        
+        <div class="mt-4 text-muted small">
+          <p class="mb-1"><i class="bi bi-shield-check me-2"></i>Secure payment via Razorpay</p>
+          <p class="mb-1"><i class="bi bi-arrow-clockwise me-2"></i>Cancel anytime</p>
+          <p class="mb-0"><i class="bi bi-check-circle me-2"></i>Instant activation</p>
+        </div>
+      </div>
+    </div>
   </div>
+</div>
 
-  <div class="form-group">
-    <%= f.label :password_confirmation %>
-    <%= f.password_field :password_confirmation, autocomplete: 'new-password', class: 'form-control'  %>
-  </div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const rzpButton = document.getElementById('rzp-button');
+  
+  if (rzpButton) {
+    rzpButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const options = {
+        key: '<%= ENV["RAZORPAY_KEY_ID"] %>',
+        amount: 100000, // 1000 INR in paise
+        currency: 'INR',
+        name: 'Photo App - Amaze Plan',
+        description: 'Upgrade to Amaze Plan',
+        handler: function(response) {
+          // Send upgrade request to server
+          fetch('/users/upgrade_plan', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRF-Token': document.querySelector('[name="csrf-token"]').content
+            },
+            body: JSON.stringify({
+              razorpay_payment_id: response.razorpay_payment_id
+            })
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              window.location.reload();
+            } else {
+              alert('Upgrade failed: ' + data.message);
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred during upgrade');
+          });
+        },
+        prefill: {
+          email: '<%= current_user.email %>'
+        },
+        theme: {
+          color: '#0d6efd'
+        }
+      };
+      
+      const rzp = new Razorpay(options);
+      rzp.open();
+    });
+  }
+});
+</script>
 
-  <div class="form-group">
-    <%= f.label :current_password %>
-    <%= f.password_field :current_password, autocomplete: 'current-password', class: 'form-control' %>
-
-    <small class="form-text text-muted"><%= t('.we_need_your_current_password_to_confirm_your_changes') %></small>
-  </div>
-
-  <div class="form-group">
-    <%= f.submit t('.update'), class: 'btn btn-primary' %>
-  </div>
-<% end %>
-
-<p><%= t('.unhappy') %>? <%= link_to t('.cancel_my_account'), registration_path(resource_name), data: { confirm: t('.are_you_sure') }, method: :delete %>.</p>
-
-<%= link_to t('.back'), :back %>
+<style>
+  .nav-tabs .nav-link {
+    color: #6c757d;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.75rem 1.5rem;
+  }
+  
+  .nav-tabs .nav-link:hover {
+    border-bottom-color: #dee2e6;
+  }
+  
+  .nav-tabs .nav-link.active {
+    color: #0d6efd;
+    border-bottom-color: #0d6efd;
+    background: none;
+  }
+  
+  .card {
+    transition: transform 0.2s;
+  }
+  
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+  }
+</style>

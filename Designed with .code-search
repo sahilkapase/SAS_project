@@ -1,0 +1,9 @@
+# Query: Designed with 
+# ContextLines: 1
+
+1 result - 1 file
+
+app/views/layouts/application.html.erb:
+  142        <div class="container text-center">
+  143:         <span class="text-white-50">&copy; <%= Time.now.year %> PhotoApp. </i></span>
+  144        </div>

@@ -25,7 +25,9 @@ gem "jbuilder"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 
-gem 'sqlite3'
+gem 'sqlite3', group: [:development, :test]
+gem 'pg', '~> 1.5', group: :production
+
 
 #authentication gems
  gem 'devise'
@@ -35,6 +37,7 @@ gem 'sqlite3'
 
  gem 'razorpay'
 
+gem "acts_as_tenant"
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem "solid_cache"
@@ -44,6 +47,7 @@ gem "solid_cable"
 # Image uploading with ActiveStorage
 gem 'mini_magick'
 gem 'image_processing', '~> 1.2'
+gem 'cloudinary'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false

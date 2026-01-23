@@ -1,0 +1,23 @@
+<h1>Invite New Member</h1>
+
+<%= form_with(model: @member, url: members_path, local: true, class: "row g-3") do |form| %>
+  <% if @member.errors.any? %>
+    <div class="alert alert-danger">
+      <ul>
+        <% @member.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="col-md-6">
+    <%= form.label :email, class: "form-label" %>
+    <%= form.email_field :email, class: "form-control", required: true %>
+  </div>
+
+  <div class="col-12 mt-3">
+    <%= form.submit "Invite User", class: "btn btn-primary" %>
+    <%= link_to 'Back', root_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

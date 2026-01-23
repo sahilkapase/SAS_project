@@ -1,0 +1,70 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg">
+        <div class="card-header text-white text-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+          <h2 class="mb-0">Project Invitation</h2>
+        </div>
+        <div class="card-body p-4">
+          <div class="text-center mb-4">
+            <h3><%= @invitation.project.title %></h3>
+            <p class="lead text-muted">
+              <strong><%= @invitation.sender.email %></strong> has invited you to collaborate
+            </p>
+          </div>
+
+          <div class="alert alert-primary" role="alert">
+            <h5 class="alert-heading">
+              <i class="bi bi-person-badge"></i> Your Role
+            </h5>
+            <h4 class="mb-3">
+              <span class="badge" style="background-color: #667eea; font-size: 1.2rem;">
+                <%= @invitation.role.titleize %>
+              </span>
+            </h4>
+            
+            <% case @invitation.role %>
+            <% when 'viewer' %>
+              <p class="mb-0">You will have <strong>read-only access</strong> to view project artifacts and details.</p>
+            <% when 'contributor' %>
+              <p class="mb-0">You will be able to <strong>view and edit</strong> project artifacts and contribute to the project.</p>
+            <% when 'maintainer' %>
+              <p class="mb-0">You will have <strong>full access</strong> to manage the project, including inviting other contributors.</p>
+            <% end %>
+          </div>
+
+          <% if @invitation.project.details.present? %>
+            <div class="card mb-4">
+              <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Project Description</h6>
+                <p class="card-text"><%= @invitation.project.details %></p>
+              </div>
+            </div>
+          <% end %>
+
+          <div class="alert alert-warning text-center">
+            <i class="bi bi-clock-history"></i>
+            This invitation expires on <strong><%= @invitation.expires_at.strftime('%B %d, %Y at %I:%M %p') %></strong>
+          </div>
+
+          <%= form_with url: accept_project_invitation_path(@invitation.token), method: :post do |form| %>
+            <div class="d-grid gap-2">
+              <%= form.submit 'Accept Invitation', class: 'btn btn-lg btn-primary' %>
+            </div>
+          <% end %>
+
+          <%= form_with url: reject_project_invitation_path(@invitation.token), method: :post do |form| %>
+            <div class="d-grid gap-2 mt-2">
+              <%= form.submit 'Decline Invitation', class: 'btn btn-outline-secondary', 
+                  data: { turbo_confirm: 'Are you sure you want to decline this invitation?' } %>
+            </div>
+          <% end %>
+
+          <div class="text-center mt-4">
+            <%= link_to 'Return to Home', root_path, class: 'btn btn-link' %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

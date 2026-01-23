@@ -1,0 +1,9 @@
+# Query: ph-app-favicon.jpg
+# ContextLines: 1
+
+1 result - 1 file
+
+app/views/layouts/application.html.erb:
+  8      <%= csp_meta_tag %>
+  9:     <%= favicon_link_tag asset_path('photo-app-favicon.jpg') %>
+  10  

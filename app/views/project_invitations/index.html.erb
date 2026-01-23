@@ -1,0 +1,93 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><%= @project.title %> - Invitations</h1>
+    <%= link_to 'New Invitation', new_project_project_invitation_path(@project), class: 'btn btn-primary' %>
+  </div>
+
+  <div class="row">
+    <!-- Pending Invitations -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header bg-warning text-dark">
+          <h5 class="mb-0">
+            <i class="bi bi-clock-history"></i> Pending Invitations
+            <span class="badge bg-dark"><%= @pending_invitations.count %></span>
+          </h5>
+        </div>
+        <div class="card-body">
+          <% if @pending_invitations.any? %>
+            <div class="list-group">
+              <% @pending_invitations.each do |invitation| %>
+                <div class="list-group-item">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                      <h6 class="mb-1"><%= invitation.email %></h6>
+                      <p class="mb-1">
+                        <span class="badge bg-info"><%= invitation.role.titleize %></span>
+                        <small class="text-muted ms-2">
+                          Sent <%= time_ago_in_words(invitation.created_at) %> ago
+                        </small>
+                      </p>
+                      <small class="text-muted">
+                        Expires <%= time_ago_in_words(invitation.expires_at) %>
+                        <% if invitation.expired? %>
+                          <span class="badge bg-danger">Expired</span>
+                        <% end %>
+                      </small>
+                    </div>
+                    <div>
+                      <%= button_to 'Cancel', 
+                          project_project_invitation_path(@project, invitation),
+                          method: :delete,
+                          class: 'btn btn-sm btn-outline-danger',
+                          data: { turbo_confirm: 'Are you sure?' } %>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <p class="text-muted text-center py-4">No pending invitations</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accepted Invitations -->
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">
+            <i class="bi bi-check-circle"></i> Accepted Invitations
+            <span class="badge bg-dark"><%= @accepted_invitations.count %></span>
+          </h5>
+        </div>
+        <div class="card-body">
+          <% if @accepted_invitations.any? %>
+            <div class="list-group">
+              <% @accepted_invitations.each do |invitation| %>
+                <div class="list-group-item">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <h6 class="mb-1"><%= invitation.email %></h6>
+                      <p class="mb-1">
+                        <span class="badge bg-success"><%= invitation.role.titleize %></span>
+                        <small class="text-muted ms-2">
+                          Accepted <%= time_ago_in_words(invitation.updated_at) %> ago
+                        </small>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <p class="text-muted text-center py-4">No accepted invitations yet</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%= link_to 'Back to Project', @project, class: 'btn btn-secondary' %>
+</div>

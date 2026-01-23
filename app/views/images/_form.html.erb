@@ -1,39 +1,33 @@
-<%= form_for @image, :html => { multipart: true, :class => "form-horizontal image" } do |f| %>
-
+<%= form_for @image, :html => { multipart: true, :class => "image" } do |f| %>
   <% if @image.errors.any? %>
-    <div id="error_expl" class="panel panel-danger">
-      <div class="panel-heading">
-        <h3 class="panel-title"><%= pluralize(@image.errors.count, "error") %> prohibited this image from being saved:</h3>
-      </div>
-      <div class="panel-body">
-        <ul>
-          <% @image.errors.full_messages.each do |msg| %>
-            <li><%= msg %></li>
-          <% end %>
-        </ul>
-      </div>
+    <div class="alert alert-danger shadow-sm mb-4">
+      <h4 class="alert-heading"><%= pluralize(@image.errors.count, "error") %> prohibited this image from being saved:</h4>
+      <hr>
+      <ul class="mb-0">
+        <% @image.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
     </div>
   <% end %>
 
-  <div class="form-group">
-    <%= f.label :name, :class => 'control-label' %>
-    <%= f.text_field :name, :class => 'form-control' %>
-    <% if @image.errors[:name].any? %>
-      <span class="help-block text-danger"><%= @image.errors[:name].join(', ') %></span>
-    <% end %>
+  <div class="mb-3">
+    <%= f.label :name, class: 'form-label fw-bold' %>
+    <%= f.text_field :name, class: 'form-control form-control-lg shadow-sm', placeholder: 'Enter image name' %>
   </div>
 
-  <div class="form-group">
-    <%= f.label :picture, :class => 'control-label' %>
-    <%= f.file_field :picture, accept: 'image/jpeg,image/gif,image/png' %>
-    <% if @image.errors[:picture].any? %>
-      <span class="help-block text-danger"><%= @image.errors[:picture].join(', ') %></span>
-    <% end %>
+  <div class="mb-4">
+    <%= f.label :picture, class: 'form-label fw-bold' %>
+    <%= f.file_field :picture, accept: 'image/jpeg,image/gif,image/png', class: 'form-control shadow-sm' %>
+    <div class="form-text mt-2 text-muted">
+      Allowed formats: JPEG, PNG, GIF. Max size: 3MB.
+    </div>
   </div>
 
-  <%= f.submit 'Upload Image', :class => 'btn btn-primary' %>
-  <%= link_to 'Cancel', images_path, :class => 'btn btn-default' %>
-
+  <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+    <%= f.submit 'Upload Image', class: 'btn btn-primary btn-lg px-5 shadow-sm' %>
+    <%= link_to 'Cancel', images_path, class: 'btn btn-outline-secondary btn-lg px-4' %>
+  </div>
 <% end %>
 
 <script type="text/javascript">

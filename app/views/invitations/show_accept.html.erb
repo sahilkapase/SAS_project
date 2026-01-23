@@ -1,0 +1,53 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">🎉 Organization Invitation</h3>
+        </div>
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <div class="alert alert-info">
+              <strong><%= @invitation.sender.email %></strong> has invited you to join
+              <strong><%= @invitation.organization.name %></strong>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <div class="card bg-light">
+                <div class="card-body">
+                  <h5 class="card-title">Organization</h5>
+                  <p class="card-text"><strong><%= @invitation.organization.name %></strong></p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card bg-light">
+                <div class="card-body">
+                  <h5 class="card-title">Invited by</h5>
+                  <p class="card-text"><strong><%= @invitation.sender.email %></strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-warning">
+            <strong>Note:</strong> By accepting this invitation, you will join <%= @invitation.organization.name %> 
+            and be able to collaborate with the team.
+          </div>
+
+          <div class="d-flex justify-content-center gap-3 mt-4">
+            <%= button_to "Accept Invitation", 
+                accept_org_invitation_path(token: @invitation.token), 
+                method: :post, 
+                class: "btn btn-success btn-lg px-5",
+                data: { confirm: "Are you sure you want to join #{@invitation.organization.name}?" } %>
+            
+            <%= link_to "Cancel", root_path, class: "btn btn-outline-secondary btn-lg px-5" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,38 +1,26 @@
-<%- model_class = Image -%>
-
-<div class="page-header">
-
-<h1><%=t '.title', :default => model_class.model_name.human.titleize %></h1>
-
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h3 class="card-title mb-0"><%= @image.name %></h3>
+        <div class="btn-group">
+          <%= link_to 'Edit', edit_image_path(@image), class: "btn btn-sm btn-light" %>
+          <%= button_to 'Delete', image_path(@image), method: :delete, data: { 'turbo-confirm': 'Are you sure?' }, class: "btn btn-sm btn-danger" %>
+        </div>
+      </div>
+      <div class="card-body text-center p-4">
+        <% if @image.picture.attached? %>
+          <%= image_tag(@image.picture, class: "img-fluid rounded shadow-sm mb-3", style: "max-height: 600px;") %>
+        <% else %>
+          <div class="bg-light rounded p-5 mb-3">
+            <i class="bi bi-image text-muted" style="font-size: 4rem;"></i>
+            <p class="text-muted mt-2">No picture uploaded</p>
+          </div>
+        <% end %>
+      </div>
+      <div class="card-footer bg-white">
+        <%= link_to 'Back to Gallery', images_path, class: 'btn btn-secondary' %>
+      </div>
+    </div>
+  </div>
 </div>
-
-<dl class="dl-horizontal">
-
-<dt><strong><%= model_class.human_attribute_name(:name) %>:</strong></dt>
-
-<dd><%= @image.name %></dd>
-
-  <dt><strong>Picture:</strong></dt>
-  <dd>
-    <% if @image.picture.attached? %>
-      <%= image_tag(@image.picture, size: "300x300", class: "img-thumbnail") %>
-    <% else %>
-      <p class="text-muted">No picture uploaded</p>
-    <% end %>
-  </dd>
-
-</dl>
-
-<%= link_to t('.back', :default => t("helpers.links.back")),
-
-images_path, :class => 'btn btn-default' %>
-
-<%= link_to t('.edit', :default => t("helpers.links.edit")),
-
-edit_image_path(@image), :class => 'btn btn-default' %>
-
-<%= button_to t('.destroy', :default => t("helpers.links.destroy")),
-  image_path(@image),
-  method: :delete,
-  data: { 'turbo-confirm': t('.confirm', :default => t("helpers.links.confirm", :default => 'Are you sure?')) },
-  class: 'btn btn-danger' %>

@@ -11,6 +11,10 @@ function setupRazorpayCheckout() {
     var form = document.querySelector('.cc_form');
     if (form) {
         form.addEventListener('submit', function (event) {
+            var planInput = document.querySelector('select[name="user[plan]"]');
+            if (planInput && planInput.value === 'free') {
+                return; // Allow default submission for free plan
+            }
             event.preventDefault();
 
             // Validate form before opening Razorpay
@@ -27,7 +31,7 @@ function setupRazorpayCheckout() {
                 "key": razorpayKey,
                 "amount": 100000, // Amount in paise (100000 paise = ₹1000)
                 "currency": "INR",
-                "name": "PhotoApp",
+                "name": "projectApp",
                 "description": "Premium Membership",
                 "image": "/favicon.ico", // Optional: Your app logo
                 "handler": function (response) {

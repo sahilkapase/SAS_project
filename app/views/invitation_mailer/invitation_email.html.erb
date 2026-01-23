@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #f4f4f4;
+    }
+    .container {
+      background-color: #ffffff;
+      margin: 20px;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 10px 10px 0 0;
+      margin: -40px -40px 30px -40px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .org-info {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-left: 4px solid #667eea;
+      margin: 20px 0;
+      border-radius: 5px;
+    }
+    .org-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      margin: 10px 5px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background-color: #667eea;
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: #5568d3;
+    }
+    .actions {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #e0e0e0;
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚀 Organization Invitation</h1>
+    </div>
+    
+    <p>Hello!</p>
+    
+    <p><strong><%= @sender.email %></strong> has invited you to join their organization.</p>
+    
+    <div class="org-info">
+      <div class="org-name"><%= @organization.name %></div>
+      <p style="margin: 10px 0; color: #666;">
+        You've been invited to become a member of this organization and collaborate with the team.
+      </p>
+    </div>
+    
+    <div class="actions">
+      <a href="<%= @accept_url %>" class="btn btn-primary">Accept Invitation</a>
+    </div>
+    
+    <p style="margin-top: 30px; color: #666; font-size: 14px;">
+      By accepting this invitation, you'll be able to access all projects and resources within the organization.
+    </p>
+    
+    <div class="footer">
+      <p>If you weren't expecting this invitation, you can safely ignore this email.</p>
+      <p style="margin-top: 10px;">
+        This invitation was sent from <%= @organization.name %>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

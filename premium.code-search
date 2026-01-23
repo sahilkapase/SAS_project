@@ -1,0 +1,14 @@
+# Query: premium
+# ContextLines: 1
+
+2 results - 2 files
+
+app/views/layouts/application.html.erb:
+  5      <meta name="viewport" content="width=device-width, initial-scale=1">
+  6:     <title><%= content_for?(:title) ? yield(:title) : "PhotoApp -" %></title>
+  7      <%= csrf_meta_tags %>
+
+app/views/welcome/index.html.erb:
+  14          <div class="card-header bg-transparent border-0 pt-4 pb-2 text-center">
+  15:           <h3 class="my-0 fw-bold text-primary">Premium Plan</h3>
+  16          </div>

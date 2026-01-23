@@ -1,0 +1,244 @@
+<style>
+  .premium-navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    border: none;
+    padding: 0.75rem 0;
+  }
+  
+  .premium-navbar .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  
+  .premium-navbar .navbar-brand:hover {
+    transform: scale(1.05);
+  }
+  
+  .premium-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    margin: 0 0.25rem;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  
+  .premium-navbar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff !important;
+    transform: translateY(-2px);
+  }
+  
+  .premium-navbar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff !important;
+  }
+  
+  .invite-btn {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff !important;
+    font-weight: 600;
+    padding: 0.4rem 1.2rem !important;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+  }
+  
+  .invite-btn:hover {
+    background-color: #fff;
+    color: #667eea !important;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+  }
+  
+  .notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ff4757;
+    color: white;
+    border-radius: 50%;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(255, 71, 87, 0.4);
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+  
+  .dropdown-toggle::after {
+    margin-left: 0.5em;
+  }
+  
+  .premium-navbar .dropdown-menu {
+    border: none;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    border-radius: 10px;
+    margin-top: 0.5rem;
+    animation: dropdown Fadein 0.3s ease;
+  }
+  
+  @keyframes dropdownFadein {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .premium-navbar .dropdown-item {
+    padding: 0.6rem 1.5rem;
+    transition: all 0.2s ease;
+  }
+  
+  .premium-navbar .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #667eea;
+    padding-left: 2rem;
+  }
+  
+  .navbar-toggler {
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 0.5rem;
+  }
+  
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-dark premium-navbar">
+  <div class="container-fluid">
+    <%= link_to '🚀 ', root_path, class: "navbar-brand" %>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to 'Home', root_path, class: "nav-link #{'active' if current_page?(root_path)}" %>
+        </li>
+        <% if user_signed_in? %>
+        <li class="nav-item">
+            <%= link_to 'Projects', projects_path, class: "nav-link #{'active' if current_page?(projects_path)}" %>
+        </li>
+        <li class="nav-item">
+            <%= link_to 'Images', images_path, class: "nav-link #{'active' if current_page?(images_path)}" %>
+        </li>
+        <li class="nav-item">
+            <%= link_to 'Pricing', pricing_path, class: "nav-link #{'active' if current_page?(pricing_path)}" %>
+        </li>
+        <% if current_user.admin? %>
+          <li class="nav-item">
+              <%= link_to '+ Invite Member', new_member_path, class: "nav-link invite-btn ms-2" %>
+          </li>
+        <% end %>
+        
+        <!-- Organization Invitations (for joining organizations) -->
+        <% org_pending_count = Invitation.where(email: current_user.email, status: 'pending').count %>
+        <% if org_pending_count > 0 %>
+        <li class="nav-item">
+            <%= link_to invitations_path, class: "nav-link position-relative" do %>
+              Org Invitations
+              <span class="notification-badge"><%= org_pending_count %></span>
+            <% end %>
+        </li>
+        <% end %>
+        
+        <!-- Project Invitations (for joining projects) -->
+        <% project_pending_count = current_user.pending_project_invitations.count %>
+        <% if project_pending_count > 0 %>
+        <li class="nav-item">
+            <%= link_to '#', class: "nav-link position-relative", 
+                data: { bs_toggle: "dropdown" }, 
+                role: "button", 
+                aria_expanded: "false" do %>
+              Project Invites
+              <span class="notification-badge"><%= project_pending_count %></span>
+            <% end %>
+            <ul class="dropdown-menu">
+              <% current_user.pending_project_invitations.limit(5).each do |invitation| %>
+                <% next unless invitation.project %>
+                <li>
+                  <%= link_to show_accept_project_invitation_path(invitation.token), class: "dropdown-item" do %>
+                    <strong><%= invitation.project.title %></strong><br>
+                    <small class="text-muted">as <%= invitation.role.titleize %></small>
+                  <% end %>
+                </li>
+              <% end %>
+              <% if project_pending_count > 5 %>
+                <li><hr class="dropdown-divider"></li>
+                <li><span class="dropdown-item-text text-muted">+ <%= project_pending_count - 5 %> more</span></li>
+              <% end %>
+            </ul>
+        </li>
+        <% end %>
+        <% end %>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <% if user_signed_in? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <div class="d-flex align-items-center">
+                <div class="rounded-circle bg-white text-primary d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px; font-weight: bold;">
+                  <%= current_user.email[0].upcase %>
+                </div>
+                <div class="d-none d-lg-block text-start">
+                  <div style="font-size: 0.9rem; line-height: 1.2;"><%= current_user.email.split('@').first %></div>
+                  <small style="font-size: 0.75rem; opacity: 0.8;"><%= current_user.organization&.name || 'No Org' %></small>
+                </div>
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+              <li class="px-3 py-2 border-bottom">
+                <div class="text-muted small">Signed in as</div>
+                <div class="font-weight-bold"><%= current_user.email %></div>
+                <div class="mt-2">
+                  <% if current_user.amaze_plan? %>
+                    <span class="badge bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                      ⭐ Amaze Plan
+                    </span>
+                  <% else %>
+                    <span class="badge bg-secondary">
+                      🆓 Free Plan
+                    </span>
+                  <% end %>
+                </div>
+              </li>
+              <li><%= link_to 'Edit Profile', edit_user_registration_path, class: "dropdown-item" %></li>
+              <% if current_user.free_plan? %>
+              <li><%= link_to 'Upgrade to Amaze', edit_user_registration_path(anchor: 'plan'), class: "dropdown-item text-primary" %></li>
+              <% end %>
+              <li><hr class="dropdown-divider"></li>
+              <li><%= button_to 'Sign Out', destroy_user_session_path, method: :delete, class: "dropdown-item text-danger" %></li>
+            </ul>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to 'Log In', new_user_session_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item ms-2">
+            <%= link_to 'Sign Up', new_user_registration_path, class: "nav-link invite-btn" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

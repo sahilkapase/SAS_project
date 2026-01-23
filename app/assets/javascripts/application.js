@@ -6,5 +6,7 @@
 //
 //= require jquery
 //= require jquery_ujs
+//= require activestorage
+//= require turbo
 //= require twitter/bootstrap
 //= require_tree .

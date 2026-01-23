@@ -1,0 +1,24 @@
+<h1>My Projects</h1>
+
+<% unless current_user.plan == 'free' && Project.count >= 1 %>
+  <%= link_to 'New Project', new_project_path, class: "btn btn-primary mb-3" %>
+<% else %>
+    <div class="alert alert-warning">
+        Free Plan limit reached (1 Project). <a href="#">Upgrade</a> to add more.
+    </div>
+<% end %>
+
+<div class="row">
+  <% @projects.each do |project| %>
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= project.title %></h5>
+          <p class="card-text"><%= truncate(project.details, length: 100) %></p>
+          <p class="card-text"><span class="badge bg-danger">Due Date: <%= project.expected_completion_date %></span></p>
+          <%= link_to 'Show', project, class: "btn btn-outline-primary btn-sm" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

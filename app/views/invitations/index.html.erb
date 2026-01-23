@@ -1,0 +1,27 @@
+<h1>My Invitations</h1>
+
+<% if @invitations.any? %>
+<div class="row">
+  <% @invitations.each do |invitation| %>
+    <div class="col-md-6 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Invitation to join <%= invitation.organization.name %></h5>
+          <p class="card-text">
+            <strong>From:</strong> <%= invitation.sender.email %><br>
+            <strong>Date:</strong> <%= invitation.created_at.strftime("%B %d, %Y") %>
+          </p>
+          <p class="text-warning">
+            <i class="bi bi-exclamation-triangle-fill"></i> Warning: Accepting this invitation will switch your organization and you may lose access to your current projects.
+          </p>
+          <%= link_to 'Accept Invitation', accept_invitation_path(invitation), method: :put, class: "btn btn-success" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+<% else %>
+  <div class="alert alert-info">
+    You have no pending invitations.
+  </div>
+<% end %>

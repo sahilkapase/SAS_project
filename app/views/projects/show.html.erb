@@ -1,0 +1,144 @@
+<div class="row">
+  <div class="col-md-12">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1><%= @project.title %></h1>
+        <p class="text-black">Expected Completion: <%= @project.expected_completion_date %></p>
+      </div>
+      <% if @project.admin?(current_user) %>
+        <div>
+          <%= link_to 'Invite Contributors', new_project_project_invitation_path(@project), class: 'btn btn-primary' %>
+          <%= link_to 'Manage Invitations', project_project_invitations_path(@project), class: 'btn btn-outline-primary ms-2' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<ul class="nav nav-tabs mb-4" id="projectTabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button" role="tab" aria-controls="details" aria-selected="true">Details</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="members-tab" data-bs-toggle="tab" data-bs-target="#members" type="button" role="tab" aria-controls="members" aria-selected="false">
+      Members <span class="badge bg-secondary"><%= @project.members.count %></span>
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="artifacts-tab" data-bs-toggle="tab" data-bs-target="#artifacts" type="button" role="tab" aria-controls="artifacts" aria-selected="false">Artifacts</button>
+  </li>
+</ul>
+
+<div class="tab-content" id="projectTabsContent">
+  <div class="tab-pane fade show active" id="details" role="tabpanel" aria-labelledby="details-tab">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Project Details</h5>
+        <p class="card-text"><%= simple_format(@project.details) %></p>
+        <%= link_to 'Back', projects_path, class: "btn btn-secondary" %>
+      </div>
+    </div>
+  </div>
+  
+  <div class="tab-pane fade" id="members" role="tabpanel" aria-labelledby="members-tab">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Team Members</h5>
+        <div class="row">
+          <div class="col-md-6">
+            <% if @project.members.any? %>
+              <div class="list-group">
+                <% @project.members.order(created_at: :asc).each do |member| %>
+                  <div class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <h6 class="mb-1">
+                          <%= member.email %>
+                          <% if member == @project.owner %>
+                            <span class="badge bg-warning text-dark">Owner</span>
+                          <% end %>
+                        </h6>
+                        <% if membership = @project.project_members.find_by(user: member) %>
+                          <small>
+                            <span class="badge bg-info"><%= membership.role.titleize %></span>
+                          </small>
+                        <% end %>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <p class="text-muted">No team members yet.</p>
+            <% end %>
+          </div>
+          
+          <% if @project.admin?(current_user) %>
+            <div class="col-md-6">
+              <div class="card bg-light">
+                <div class="card-body">
+                  <h6 class="card-title">Pending Invitations</h6>
+                  <% pending_count = @project.project_invitations.pending.count %>
+                  <% if pending_count > 0 %>
+                    <p class="card-text">
+                      <span class="badge bg-warning text-dark fs-5"><%= pending_count %></span>
+                      invitation<%= 's' if pending_count != 1 %> waiting
+                    </p>
+                    <%= link_to 'View All', project_project_invitations_path(@project), class: 'btn btn-sm btn-primary' %>
+                  <% else %>
+                    <p class="text-muted mb-0">No pending invitations</p>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="tab-pane fade" id="artifacts" role="tabpanel" aria-labelledby="artifacts-tab">
+    <%= turbo_stream_from "project_#{@project.id}_artifacts" %>
+    
+    <div class="card shadow-sm border-0 mb-4 bg-light bg-opacity-50">
+      <div class="card-header bg-white border-bottom py-3">
+        <h5 class="mb-0"><i class="bi bi-cloud-arrow-up-fill me-2 text-primary"></i>Upload New Artifact</h5>
+      </div>
+      <div class="card-body p-4">
+        <%= form_with(model: [@project, @project.artifacts.build], local: true, class: "row g-3") do |form| %>
+          <div class="col-md-5">
+             <%= form.label :name, "Artifact Name", class: "form-label fw-bold" %>
+             <%= form.text_field :name, class: "form-control shadow-sm", placeholder: "e.g. Design Mockup, Final Report" %>
+          </div>
+          <div class="col-md-5">
+             <%= form.label :upload, "Select File", class: "form-label fw-bold" %>
+             <%= form.file_field :upload, class: "form-control shadow-sm", required: true, direct_upload: true %>
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+             <%= form.submit "Upload", class: "btn btn-primary w-100 shadow-sm" %>
+          </div>
+        <% end %>
+        <div class="form-text mt-3 text-muted"> <i class="bi bi-info-circle me-1"></i> You can upload images, documents, and archives. For images, a preview will be generated automatically. </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Project Artifacts</h3>
+      <span class="badge bg-secondary rounded-pill"><%= @project.artifacts.count %> items</span>
+    </div>
+
+    <% artifacts = @project.artifacts.select(&:persisted?) %>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="artifacts_list">
+      <% if artifacts.any? %>
+        <% artifacts.sort_by(&:created_at).reverse.each do |artifact| %>
+          <%= render partial: 'artifacts/artifact', locals: { artifact: artifact, project: @project } %>
+        <% end %>
+      <% else %>
+        <div class="col-12 text-center py-5 bg-light rounded-3 shadow-sm empty-state">
+          <i class="bi bi-folder2-open text-muted" style="font-size: 3rem;"></i>
+          <p class="text-muted mt-3 mb-0">No artifacts uploaded yet. Use the form above to get started.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

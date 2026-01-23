@@ -1,0 +1,2 @@
+# .env.production - DO NOT COMMIT THIS FILE!
+*.env.production
