@@ -47,6 +47,7 @@ def create
       resource.destroy if resource.persisted?
       clean_up_passwords resource
       set_minimum_password_length
+      return if performed?
       render :new
     end
 end

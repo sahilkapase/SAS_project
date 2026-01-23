@@ -62,7 +62,11 @@ class User < ApplicationRecord
       update(plan: 'amaze')
     end
     
-    private
+    def send_devise_notification(notification, *)
+    devise_mailer.send(notification, self, *).deliver_later
+  end
+
+  private
     
     def set_default_plan
       self.plan ||= 'free'
