@@ -2,10 +2,9 @@
 # exit on error
 set -o errexit
 
-# Install dependencies with deployment flag
-bundle config set --local deployment 'true'
+# Install dependencies
 bundle config set --local without 'development test'
-bundle install
+bundle install --jobs 4 --retry 3
 
 # Precompile assets
 bundle exec rake assets:precompile
