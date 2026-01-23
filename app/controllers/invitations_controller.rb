@@ -68,3 +68,4 @@ class InvitationsController < ApplicationController
     session.delete(:pending_invitation_token)
     redirect_to root_path, notice: "Welcome to #{@invitation.organization.name}!"
   end
+end
