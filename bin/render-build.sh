@@ -18,10 +18,11 @@ bundle exec rake assets:clean
 # Run database migrations
 bundle exec rake db:migrate
 
-# Install SolidQueue, SolidCache, and SolidCable
-bundle exec rake solid_queue:install || true
-bundle exec rake solid_cache:install || true
-bundle exec rake solid_cable:install || true
+# solid_queue, solid_cache, solid_cable install tasks removed as they are one-time setup tasks.
+# Migrations should be checked into the repository.
+
+# Ensure all bin scripts are executable
+chmod +x bin/*
 
 # Run any new migrations
 bundle exec rake db:migrate
