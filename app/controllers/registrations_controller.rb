@@ -10,38 +10,45 @@ def create
       resource.admin = true
     end
 
-    resource.class.transaction do
-        
-        resource.save
-        
-        yield resource if block_given?
-        
-        if resource.persisted?
-            
-            if resource.plan == 'free'
-                
-                # No payment required for free plan
-                save_user_and_redirect(resource)
-                
-            else
-                
-                # Payment logic for Amaze plan
-                process_payment_and_registration(resource)
-                
-            end
-            
-        else
-            
-            clean_up_passwords resource
-            
-            set_minimum_password_length
-            
-            respond_with resource
-            
-        end
-        
+    begin
+      resource.class.transaction do
+          
+          resource.save
+          
+          yield resource if block_given?
+          
+          if resource.persisted?
+              
+              if resource.plan == 'free'
+                  
+                  # No payment required for free plan
+                  save_user_and_redirect(resource)
+                  
+              else
+                  
+                  # Payment logic for Amaze plan
+                  process_payment_and_registration(resource)
+                  
+              end
+              
+          else
+              
+              clean_up_passwords resource
+              
+              set_minimum_password_length
+              
+              respond_with resource
+              
+          end
+          
+      end
+    rescue Net::SMTPAuthenticationError, Net::SMTPServerBusy, Net::SMTPFatalError, Net::SMTPUnknownError, Errno::ECONNREFUSED => e
+      flash[:error] = "Payment processed but account creation failed due to email system error: #{e.message}. Please contact support."
+      resource.destroy if resource.persisted?
+      clean_up_passwords resource
+      set_minimum_password_length
+      render :new
     end
-    
 end
 
 def update
