@@ -4,5 +4,5 @@ set -e
 
 echo "Starting puma server..."
 
-# Use the binstub created during build
-exec bin/puma -C config/puma.rb
+# Use bundle exec for reliable execution in production
+exec bundle exec puma -C config/puma.rb
