@@ -2,9 +2,12 @@
 # exit on error
 set -o errexit
 
-# Install dependencies
+# Install dependencies and generate binstubs
 bundle config set --local without 'development test'
 bundle install --jobs 4 --retry 3
+
+# Generate binstubs for puma to ensure executable is available
+bundle binstubs puma --force
 
 # Precompile assets
 bundle exec rake assets:precompile
