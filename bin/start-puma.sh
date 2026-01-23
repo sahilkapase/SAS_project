@@ -1,18 +1,11 @@
 #!/usr/bin/env bash
-# Wrapper script to ensure puma can be found
-# This script works regardless of how bundler is configured
-
+# Wrapper script to start puma with proper bundler configuration
 set -e
 
-# First try to use the binstub if it exists
-if [ -f "bin/puma" ]; then
-  echo "Using puma binstub..."
-  exec bin/puma -C config/puma.rb
-fi
+echo "Starting puma server..."
 
-# If binstub doesn't exist, install it
-echo "Generating puma binstub..."
-bundle binstubs puma --force
+# Ensure bundler can find the gems installed during build
+export BUNDLE_GEMFILE=/opt/render/project/src/Gemfile
 
-# Now use the binstub
-exec bin/puma -C config/puma.rb
+# Use bundle exec with the installed gems
+exec bundle exec puma -C config/puma.rb
